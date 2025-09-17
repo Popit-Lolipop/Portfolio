@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fayzibek — Portfolio</title>
+  <style>
+    :root{
+      --bg:#031026;
+      --neon-blue: #00d4ff;
+      --neon-cyan:#00f0ff;
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --accent: #7be2ff;
+      --text: #dff9ff;
+      --muted: #9bd3e6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 400px at 10% 10%, rgba(0,212,255,0.06), transparent 8%),
+        radial-gradient(900px 300px at 90% 90%, rgba(0,240,255,0.03), transparent 8%),
+        var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(0,220,255,0.08);
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.04) inset;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:24px;
+      align-items:start;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* neon line */
+    .wrap::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, transparent, rgba(0,212,255,0.02), transparent);
+      pointer-events:none;
+      mix-blend-mode:screen;
+    }
+
+    /* Sidebar */
+    .side{
+      padding:20px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.03), rgba(0,240,255,0.01));
+      border-radius:12px;
+      border:1px solid rgba(0,200,255,0.06);
+    }
+
+    .avatar{
+      width:120px;height:120px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 14px auto;
+      background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(0,240,255,0.08));
+      box-shadow: 0 0 18px rgba(0,212,255,0.12), 0 6px 18px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+      font-weight:700;
+      color:var(--neon-blue);
+      font-size:40px;
+      text-shadow: 0 0 8px rgba(0,212,255,0.5);
+    }
+
+    h1{
+      margin:8px 0 4px 0;font-size:22px;letter-spacing:0.6px;
+      color:var(--neon-cyan);
+      text-align:center;
+      text-shadow: 0 0 12px rgba(0,240,255,0.12);
+    }
+    .subtitle{ text-align:center;color:var(--muted); margin-bottom:12px; font-size:13px }
+
+    .contact{
+      margin-top:10px;
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .contact a{
+      display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;
+      background:var(--card); color:var(--accent); text-decoration:none; font-weight:600;
+      border:1px solid rgba(0,212,255,0.04);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    .pill{ display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,212,255,0.03); color:var(--muted); font-size:13px; margin-right:8px; }
+
+    /* Main content */
+    .main{
+      padding:18px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+
+    .glow-title{
+      display:flex;align-items:center;justify-content:space-between; gap:12px;
+    }
+    .glow-title h2{
+      margin:0;color:var(--neon-blue);font-size:18px;
+      text-shadow: 0 0 12px rgba(0,212,255,0.25);
+    }
+
+    .bio{
+      margin-top:14px;
+      background: linear-gradient(180deg, rgba(0,212,255,0.02), rgba(0,212,255,0.01));
+      padding:16px;border-radius:10px;border:1px solid rgba(0,212,255,0.04);
+      color:var(--text); line-height:1.5; font-size:15px;
+    }
+
+    .bio .
+    big{ font-size:16px; font-weight:700; color:var(--neon-cyan); margin-bottom:8px; text-shadow: 0 0 6px rgba(0,240,255,0.06) }
+
+    .skills{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap }
+    .skill{ padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02); border:1px solid rgba(0,212,255,0.04); color:var(--muted); font-weight:600; font-size:13px }
+
+    .goals{ margin-top:16px; display:grid; gap:8px; }
+    .goal{ padding:10px;border-radius:8px;background:rgba(255,255,255,0.02); border-left:4px solid rgba(0,212,255,0.14); color:var(--text) }
+
+    footer{ margin-top:20px; color:var(--muted); font-size:13px; display:flex;justify-content:space-between; align-items:center }
+
+    /* neon button */
+    .btn{
+      display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700;color:#00242b;
+      background:linear-gradient(90deg,var(--neon-blue),var(--neon-cyan));
+      box-shadow: 0 6px 24px rgba(0,212,255,0.18), 0 0 24px rgba(0,212,255,0.18);
+      text-decoration:none;
+    }
+
+    /* small screens */
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr; padding:18px}
+      .side{order:2}
+      .main{order:1}
+      .avatar{width:100px;height:100px;font-size:34px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-label="Fayzibek portfolio">
+    <aside class="side" aria-label="contact va profil">
+      <div class="avatar" aria-hidden="true">FZ</div>
+      <h1>Fayzibek</h1>
+      <div class="subtitle">Talaba — Iqtisodiyot &amp; IT | Ingliz tilini oʻrganaman</div>
+
+      <div class="contact" aria-label="aloqa">
+        <a href="tel:+998907227101">📞 +998 90 722 71 01</a>
+        <a href="mailto:fayzibek@example.com">✉️ fayzibek@example.com</a>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+          <span class="pill">Navoiy shahar</span>
+          <span class="pill">Tugʻilgan: 27-mart-2011</span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Qisqacha</div>
+        <div style="font-size:13px;color:var(--text)">Iqtisod va texnologiyalarga mehr qoʻygan, muammolarni yechishni sevuvchi boshlangʻich tadqiqotchi va amaliy dasturchi.</div>
+      </div>
+    </aside>
+
+    <section class="main" aria-label="asosiy ma'lumot">
+      <div class="glow-title">
+        <h2>Portfolio — Fayzibek</h2>
+        <a class="btn" href="#contact-me" onclick="document.getElementById('contact-me').scrollIntoView({behavior:'smooth'})">Aloqa qil</a>
+      </div>
+
+      <div class="bio" aria-label="biografiya">
+        <div class="big">Biografiya</div>
+        <p>
+          Assalomu alaykum! Mening ismim Fayzibek. Men 2011-yil 27-martda tugʻilganman va hozir Navoiy shahrida yashayman. 11-maktabda oʻqiyman.
+          Iqtisodiyot va IT sohalariga qiziqaman: iqtisodiy jarayonlarni tahlil qilish, ma'lumotlar bilan ishlash va oddiy lekin foydali dasturlar yaratishni yaxshi koʻraman.
+        </p>
+        <p>
+          Ingliz tilini faol oʻrganmoqdaman — maqsadim xalqaro resurslardan foydalanib bilimlarni kengaytirish va texnologik loyihalarda ishtirok etish. Boʻsh vaqtimda kod yozaman, kichik moliyaviy tahlillar qilaman va yangi gʻoyalarni sinab koʻrishga intilaman.
+        </p>
+
+        <p style="margin-top:10px;color:var(--muted);font-size:14px">
+          Men haqimda qoʻshimcha: men mas'uliyatli, tez oʻrganuvchi va jamoada ishlashni yoqtiraman. Kelajakda iqtisodiyot va IT kesishmasida loyihalar yaratib, oʻz ta'sirimni koʻrsatmoqchiman.
+        </p>
+
+        <div class="skills" aria-label="ko'nikmalar">
+          <span class="skill">Iqtisodiy tahlil</span>
+          <span class="skill">Asosiy HTML/CSS</span>
+          <span class="skill">Boshlang'ich Python</span>
+          <span class="skill">Ma'lumotlarni vizualizatsiya</span>
+          <span class="skill">Ingliz tili — oʻrganilmoqda</span>
+        </div>
+
+        <div class="goals" aria-label="maqsadlar">
+            <div class="goal"><strong>Qisqa muddatli maqsad:</strong> Ingliz tilini mustahkamlash va onlayn kurslarni tamomlash.</div>
+          <div class="goal"><strong>Oʻrta muddatli maqsad:</strong> Iqtisodiy model va oddiy veb-ilovalarni yaratish.</div>
+          <div class="goal"><strong>Uzoq muddatli maqsad:</strong> Iqtisodiyot + IT sohasida innovatsion loyihalar boshlash.</div>
+        </div>
+      </div>
+
+      <footer>
+        <div id="contact-me">
+          <div style="font-weight:700">Bogʻlanish:</div>
+          <div style="color:var(--muted);font-size:13px">Telefon: +998 90 722 71 01 &nbsp;|&nbsp; Joylashuv: Navoiy</div>
+        </div>
+        <div style="text-align:right;color:var(--muted);font-size:13px">© Fayzibek — 2025</div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Optional small interaction -->
+  <script>
+    // small neon flicker on load for fun
+    (function(){
+      const title = document.querySelector('.glow-title h2');
+      if(!title) return;
+      let t = 0;
+      const orig = title.style.textShadow;
+      const flick = () => {
+        t++;
+        if(t<6){
+          title.style.opacity = 0.92 + Math.random()*0.08;
+        } else {
+          title.style.opacity = 1;
+        }
+        if(t<6) setTimeout(flick, 120 + Math.random()*160);
+      };
+      setTimeout(flick, 300);
+    })();
+  </script>
+</body>
+</html>
